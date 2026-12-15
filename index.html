@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#155eef">
+  <meta name="description" content="Life Blueprint — rencanakan, jalankan, dan evaluasi perjalanan hidup 2027–2031.">
+  <title>Life Blueprint</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Life Blueprint beranda">
+        <span class="brand-mark">LB</span>
+        <span><strong>Life Blueprint</strong><small>Build your future</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="installBtn" title="Pasang aplikasi" hidden>↓</button>
+        <button class="icon-btn" id="exportBtn" title="Ekspor cadangan">⇧</button>
+        <button class="avatar" id="profileBtn" title="Profil">D</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow" id="todayLabel">PERJALANANMU</p><h1>Bangun masa depanmu,<br><span>selangkah demi selangkah.</span></h1>
+          <p class="muted" id="greetingName">Selamat datang kembali.</p></div>
+          <div class="year-chip"><b>2027–2031</b><small>5 tahun bertumbuh</small></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-top"><div><span class="pill light">TAHUN PERTAMA</span><h2>Membangun fondasi</h2><p>Kenali diri, rapikan keuangan, dan bangun kebiasaan.</p></div><div class="hero-icon">✦</div></div>
+          <div class="progress-meta"><span>Progres keseluruhan</span><b id="overallPercent">0%</b></div>
+          <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
+          <div class="hero-bottom"><span id="completedSummary">0 target selesai</span><button class="text-btn light-text" data-go="blueprint">Lihat peta perjalanan →</button></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">RINGKASAN</p><h2>Gambaran hidupmu</h2></div><button class="link-btn" data-go="pillars">Semua pilar</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">◎</span><small>Target aktif</small><strong id="statGoals">0</strong><span class="stat-note">di semua bidang</span></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><small>Target selesai</small><strong id="statDone">0</strong><span class="stat-note">pencapaianmu</span></article>
+          <article class="stat-card"><span class="stat-icon violet">▤</span><small>Jurnal</small><strong id="statJournals">0</strong><span class="stat-note">catatan refleksi</span></article>
+          <article class="stat-card"><span class="stat-icon orange">Rp</span><small>Tabungan tercatat</small><strong id="statSavings">Rp0</strong><span class="stat-note">dari catatan keuangan</span></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">FOKUS KEHIDUPAN</p><h2>8 pilar utama</h2></div><button class="link-btn" data-go="pillars">Kelola →</button></div>
+        <div class="pillar-grid" id="dashboardPillars"></div>
+        <div class="section-heading"><div><p class="eyebrow">LANGKAH BERIKUTNYA</p><h2>Target terdekat</h2></div><button class="link-btn" data-go="goals">Lihat semua →</button></div>
+        <div class="list-card" id="upcomingGoals"><div class="empty">Belum ada target. Tambahkan satu langkah kecil pertamamu.</div></div>
+        <div class="quote-card"><span>“</span><p>Kamu tidak harus menyelesaikan semuanya hari ini. Cukup lakukan satu hal yang membuat masa depanmu sedikit lebih baik.</p><small>PEGANGAN LIFE BLUEPRINT</small></div>
+      </section>
+
+      <section class="page" id="page-blueprint">
+        <div class="page-head"><p class="eyebrow">PETA PERJALANAN</p><h1>Blueprint 2027–2031</h1><p class="muted">Lima tahun untuk membangun kehidupan yang mandiri, stabil, sehat, dan punya kebebasan.</p></div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <section class="page" id="page-pillars">
+        <div class="page-head"><p class="eyebrow">AREA KEHIDUPAN</p><h1>8 Pilar kehidupan</h1><p class="muted">Kembangkan hidup secara seimbang. Tidak harus sempurna di semua bidang sekaligus.</p></div>
+        <div class="pillar-list" id="pillarList"></div>
+      </section>
+
+      <section class="page" id="page-goals">
+        <div class="page-head page-head-row"><div><p class="eyebrow">RENCANA & AKSI</p><h1>Targetku</h1><p class="muted">Ubah keinginan menjadi langkah yang bisa dilakukan.</p></div><button class="primary-btn" id="addGoalBtn">＋ Target</button></div>
+        <div class="filter-row"><select id="goalYearFilter"><option value="all">Semua tahun</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select><select id="goalPillarFilter"><option value="all">Semua pilar</option></select><select id="goalStatusFilter"><option value="all">Semua status</option><option value="active">Berjalan</option><option value="done">Selesai</option></select></div>
+        <div class="goal-list" id="goalList"></div>
+      </section>
+
+      <section class="page" id="page-finance">
+        <div class="page-head page-head-row"><div><p class="eyebrow">KEMANDIRIAN FINANSIAL</p><h1>Keuangan</h1><p class="muted">Kenali arus uangmu sebelum mengejar angka yang lebih besar.</p></div><button class="primary-btn" id="addTransactionBtn">＋ Catat</button></div>
+        <div class="finance-highlight"><small>Saldo bersih tercatat</small><strong id="netBalance">Rp0</strong><div class="finance-pair"><span>↑ Pemasukan <b id="incomeTotal">Rp0</b></span><span>↓ Pengeluaran <b id="expenseTotal">Rp0</b></span></div></div>
+        <div class="section-heading"><div><p class="eyebrow">TUJUAN DANA DARURAT</p><h2>Bangun rasa aman</h2></div><button class="link-btn" id="editEmergencyBtn">Atur target</button></div>
+        <div class="list-card emergency-card"><div class="emergency-row"><div><small>Tabungan tercatat</small><strong id="emergencySaved">Rp0</strong></div><div class="target-number"><small>Target</small><strong id="emergencyTarget">Rp15.000.000</strong></div></div><div class="progress-track"><div class="progress-fill" id="emergencyBar"></div></div><small class="muted" id="emergencyPercent">0% tercapai</small></div>
+        <div class="section-heading"><div><p class="eyebrow">RIWAYAT</p><h2>Transaksi terbaru</h2></div></div>
+        <div class="list-card" id="transactionList"><div class="empty">Belum ada transaksi yang dicatat.</div></div>
+        <div class="info-note"><b>Catatan:</b> Aplikasi ini membantu pencatatan dan perencanaan, bukan layanan keuangan atau rekomendasi investasi. Dana darurat sebaiknya diprioritaskan sebelum investasi berisiko.</div>
+      </section>
+
+      <section class="page" id="page-journal">
+        <div class="page-head page-head-row"><div><p class="eyebrow">RUANG REFLEKSI</p><h1>Jurnal</h1><p class="muted">Tempat menaruh pikiran, rasa syukur, dan pelajaran hari ini.</p></div><button class="primary-btn" id="addJournalBtn">＋ Tulis</button></div>
+        <div class="journal-prompt"><span>✧ Pertanyaan hari ini</span><p>Apa satu hal kecil yang sudah kamu lakukan untuk dirimu sendiri hari ini?</p></div>
+        <div class="journal-list" id="journalList"></div>
+      </section>
+
+      <section class="page" id="page-review">
+        <div class="page-head"><p class="eyebrow">BERHENTI SEJENAK, LIHAT PERKEMBANGAN</p><h1>Evaluasi</h1><p class="muted">Kemajuan bukan hanya soal target selesai, tetapi juga apa yang kamu pelajari.</p></div>
+        <div class="review-card">
+          <div class="section-heading compact"><div><p class="eyebrow">CHECK-IN BULANAN</p><h2>Bagaimana keadaanmu?</h2></div></div>
+          <label for="reviewMonth">Bulan evaluasi</label><input type="month" id="reviewMonth">
+          <div class="rating-grid" id="ratingGrid"></div>
+          <label for="reviewWins">Apa kemajuan yang kamu syukuri?</label><textarea id="reviewWins" rows="3" placeholder="Tuliskan kemajuan sekecil apa pun..."></textarea>
+          <label for="reviewImprove">Apa yang perlu diperbaiki?</label><textarea id="reviewImprove" rows="3" placeholder="Apa yang menghambatmu dan apa langkah berikutnya?"></textarea>
+          <button class="primary-btn full" id="saveReviewBtn">Simpan evaluasi</button>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">RIWAYAT REFLEKSI</p><h2>Evaluasi sebelumnya</h2></div></div>
+        <div class="list-card" id="reviewHistory"></div>
+      </section>
+
+      <section class="page" id="page-mentor">
+        <div class="page-head"><p class="eyebrow">TEMAN BERPIKIR</p><h1>AI Mentor</h1><p class="muted">Bantu uraikan masalah menjadi langkah yang lebih jelas.</p></div>
+        <div class="mentor-disclaimer">Mentor bawaan ini bekerja dengan panduan refleksi lokal dan tidak mengirim datamu ke server AI. Untuk percakapan AI generatif sungguhan, perlu integrasi API atau layanan AI yang aman.</div>
+        <div class="chat-box" id="chatBox"><div class="chat-message bot"><b>Life Mentor</b><p>Hai! Apa yang sedang kamu pikirkan? Ceritakan satu hal yang terasa berat, atau pilih topik di bawah untuk memulai.</p></div></div>
+        <div class="prompt-chips"><button data-prompt="Aku merasa kehilangan arah. Bantu aku menentukan satu langkah kecil.">Kehilangan arah</button><button data-prompt="Bantu aku mengevaluasi keuanganku.">Keuangan</button><button data-prompt="Aku kewalahan dengan pekerjaan dan butuh mengatur waktu.">Kelelahan kerja</button><button data-prompt="Aku takut gagal sebelum mencoba.">Takut gagal</button></div>
+        <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ceritakan yang sedang kamu hadapi..." autocomplete="off"><button class="send-btn" aria-label="Kirim">➤</button></form>
+        <button class="subtle-btn full" id="clearChatBtn">Bersihkan percakapan</button>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-head"><p class="eyebrow">PENGATURAN</p><h1>Profil & data</h1><p class="muted">Atur identitas perjalanan dan kelola cadangan datamu.</p></div>
+        <div class="settings-card">
+          <div class="profile-edit"><div class="large-avatar">LB</div><div><b id="profileNameLabel">Perjalananku</b><small class="muted">Pemilik blueprint</small></div></div>
+          <label for="profileName">Nama panggilan</label><input id="profileName" placeholder="Namamu">
+          <label for="birthYear">Tahun lahir</label><input id="birthYear" type="number" min="1990" max="2030" placeholder="2007">
+          <label for="startYear">Tahun mulai blueprint</label><input id="startYear" type="number" value="2027">
+          <button class="primary-btn full" id="saveProfileBtn">Simpan profil</button>
+        </div>
+        <div class="settings-card"><h3>Data aplikasi</h3><p class="muted">Data disimpan di perangkat/browser ini. Ekspor cadangan secara berkala agar tidak hilang saat data browser dibersihkan.</p><div class="settings-actions"><button class="secondary-btn" id="settingsExport">Ekspor data JSON</button><label class="secondary-btn file-label">Impor data JSON<input type="file" id="importFile" accept="application/json" hidden></label><button class="danger-btn" id="resetDataBtn">Hapus seluruh data</button></div></div>
+        <div class="settings-card"><h3>Informasi aplikasi</h3><p class="muted">Life Blueprint · Versi 1.0<br>Dirancang untuk perjalanan pengembangan diri 2027–2031.</p><p class="tiny muted">Aplikasi ini bukan pengganti nasihat profesional untuk kesehatan, hukum, atau keuangan.</p></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span><small>Beranda</small></button>
+      <button class="nav-item" data-page="blueprint"><span>▤</span><small>Blueprint</small></button>
+      <button class="nav-item" data-page="goals"><span>◎</span><small>Target</small></button>
+      <button class="nav-item" data-page="finance"><span>Rp</span><small>Keuangan</small></button>
+      <button class="nav-item" data-page="more"><span>•••</span><small>Lainnya</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h2 id="modalTitle">Tambah data</h2><button class="icon-btn" id="closeModal">×</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
